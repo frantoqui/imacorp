@@ -112,7 +112,7 @@ function HeroSection() {
               href="https://wa.me/524411405397"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 border-2 border-white/30 hover:border-white/60 text-white px-8 py-4 rounded-full text-lg font-semibold transition-colors"
+              className="inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent-light text-white px-8 py-4 rounded-full text-lg font-semibold transition-colors shadow-lg shadow-accent/30"
             >
               <WhatsAppIcon className="w-5 h-5" />
               Agenda una consulta
@@ -207,14 +207,39 @@ function ValuePillars() {
   return (
     <section id="pilares" className="relative py-20 sm:py-28 pb-28 bg-secondary">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
+        <div className="text-center mb-12 sm:mb-16">
           <p className="text-primary font-semibold text-sm uppercase tracking-wide mb-3">Nuestros Pilares</p>
           <h2 className="text-3xl sm:text-4xl font-bold text-foreground">
             Lo que nos distingue
           </h2>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {/* Mobile: horizontal scroll cards with text always visible */}
+        <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 -mx-4 px-4 sm:hidden">
+          {pillars.map((pillar) => (
+            <div
+              key={pillar.title}
+              className="snap-center shrink-0 w-[85vw] rounded-2xl overflow-hidden shadow-lg"
+            >
+              <div className="relative h-48">
+                <Image
+                  src={pillar.image}
+                  alt={pillar.title}
+                  fill
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                <h3 className="absolute bottom-4 left-5 right-5 text-lg font-bold text-white">{pillar.title}</h3>
+              </div>
+              <div className="bg-white p-5">
+                <p className="text-muted text-sm leading-relaxed">{pillar.description}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Desktop: grid with hover reveal */}
+        <div className="hidden sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {pillars.map((pillar) => (
             <div
               key={pillar.title}
