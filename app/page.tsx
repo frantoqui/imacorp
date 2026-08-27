@@ -103,19 +103,19 @@ function HeroSection() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4">
             <a
+              href="#servicios"
+              className="inline-flex items-center justify-center gap-2 bg-white hover:bg-white/90 text-primary px-8 py-4 rounded-full text-lg font-semibold transition-colors"
+            >
+              Conoce nuestros servicios
+            </a>
+            <a
               href="https://wa.me/524411405397"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent-light text-white px-8 py-4 rounded-full text-lg font-semibold transition-colors"
+              className="inline-flex items-center justify-center gap-2 border-2 border-white/30 hover:border-white/60 text-white px-8 py-4 rounded-full text-lg font-semibold transition-colors"
             >
               <WhatsAppIcon className="w-5 h-5" />
               Agenda una consulta
-            </a>
-            <a
-              href="#servicios"
-              className="inline-flex items-center justify-center gap-2 border-2 border-white/30 hover:border-white/60 text-white px-8 py-4 rounded-full text-lg font-semibold transition-colors"
-            >
-              Conoce nuestros servicios
             </a>
           </div>
         </div>
@@ -183,45 +183,22 @@ function AboutSection() {
 function ValuePillars() {
   const pillars = [
     {
-      icon: (
-        <svg className="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-        </svg>
-      ),
+      image: "/images/pillar-security.jpg",
       title: "Seguridad Operacional",
       description: "Certeza legal y operativa a través de documentación, detección de necesidades y comunicación efectiva.",
     },
     {
-      icon: (
-        <svg className="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-          <circle cx="9" cy="7" r="4" />
-          <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-          <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-        </svg>
-      ),
+      image: "/images/pillar-cx.jpg",
       title: "Customer Experience",
       description: "Evaluamos el servicio al cliente para fortalecer lo que funciona y mejorar continuamente.",
     },
     {
-      icon: (
-        <svg className="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-          <circle cx="12" cy="12" r="10" />
-          <path d="M8 14s1.5 2 4 2 4-2 4-2" />
-          <line x1="9" x2="9.01" y1="9" y2="9" />
-          <line x1="15" x2="15.01" y1="9" y2="9" />
-        </svg>
-      ),
+      image: "/images/pillar-culture.jpg",
       title: "Cultura Organizacional",
       description: "Desarrollo de talento mediante diagnósticos: clima laboral, PSW y evaluaciones 360°.",
     },
     {
-      icon: (
-        <svg className="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
-          <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
-        </svg>
-      ),
+      image: "/images/pillar-strategy.jpg",
       title: "Visibilidad a lo Esencial",
       description: "Planeación estratégica que libera recursos y guía decisiones sostenibles.",
     },
@@ -237,17 +214,23 @@ function ValuePillars() {
           </h2>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {pillars.map((pillar) => (
             <div
               key={pillar.title}
-              className="bg-white p-8 rounded-2xl shadow-sm hover:shadow-lg transition-shadow group"
+              className="group relative rounded-2xl overflow-hidden h-80 shadow-md hover:shadow-2xl transition-shadow"
             >
-              <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center text-primary mb-5 group-hover:bg-primary group-hover:text-white transition-colors">
-                {pillar.icon}
+              <Image
+                src={pillar.image}
+                alt={pillar.title}
+                fill
+                className="object-cover group-hover:scale-110 transition-transform duration-700"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+              <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
+                <h3 className="text-lg font-bold mb-2">{pillar.title}</h3>
+                <p className="text-white/80 text-sm leading-relaxed opacity-0 group-hover:opacity-100 transition-opacity duration-300">{pillar.description}</p>
               </div>
-              <h3 className="text-lg font-bold text-foreground mb-3">{pillar.title}</h3>
-              <p className="text-muted text-sm leading-relaxed">{pillar.description}</p>
             </div>
           ))}
         </div>
